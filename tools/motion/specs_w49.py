@@ -139,6 +139,7 @@ STORIES = [
  ('st-mar-1310','s900','STREP A','*20 test*|per confezione','strep','Formato a cassetta, lettura visiva'),
  ('st-mar-1730','ecm','PREANALITICA','Quale errore|preanalitico vedete|*più spesso?*',None,'Alle 18:00 il video sul percorso del campione'),
  ('st-mer-0850','campania','CASE STUDY','Civitavecchia,|Laboratorio *Buonarroti*','buonarroti_real','Alle 10:00 l\'installazione del CLI1000'),
+ ('st-mer-1730','rischio','31 DICEMBRE 2026','Il tuo laboratorio|ha già|*un piano?*',None,'Alle 18:00 il video sulle aggregazioni'),
  ('st-mer-1310','turni','LUMICISION CLI1000','*3 passaggi,*|un solo percorso',None,'Installazione, validazione, formazione'),
  ('st-gio-0850','hp','MITO O FATTO','Serve sempre|*uno strumento?*','hpylori','Alle 10:00 il test rapido H. pylori'),
  ('st-gio-1310','rischio','FAQ','Come si|*conserva?*',None,'H. pylori: 2–30 °C, shelf life 24 mesi'),
@@ -155,3 +156,42 @@ for sid, th, chip, title, photo, line in STORIES:
     if photo: it0 += [dict(t='gap', h=10), dict(t='photo', name=photo, h=500 if photo == 'buonarroti_real' else 420)]
     it0 += [dict(t='gap', h=30), dict(t='stamp', text=line, size=34)]
     sp(sid, th, ['Reagenta · Soluzioni per la diagnostica di laboratorio', 'Prodotti per uso professionale'], [dict(at='', items=it0)])
+
+sp('mar18', 'turni', ['Fonte: SIBioC – Società Italiana di Biochimica Clinica', 'Valgono sempre le procedure del tuo laboratorio'], [
+    dict(at='', items=[dict(t='chip', text='PREANALITICA'), dict(t='gap', h=40),
+        dict(t='title', text='Il campione si può|*rovinare* prima|di arrivare|in laboratorio', size=100)]),
+    dict(at='secondo', items=[dict(t='chip', text='FASE PREANALITICA'), dict(t='gap', h=30),
+        dict(t='card', num='60–70%', label='degli errori di laboratorio|nasce prima dell\'analisi', size=150),
+        dict(t='sub', text='società italiana di biochimica clinica', size=36, at='biochimica')]),
+    dict(at='quando', items=[dict(t='chip', text='QUANDO IL PAZIENTE ENTRA'), dict(t='gap', h=20),
+        dict(t='title', text="Si parte dall'*identificazione*", size=80), dict(t='gap', h=20),
+        dict(t='row', n='1', text='Nome e cognome', at='nome'),
+        dict(t='row', n='2', text='Un secondo dato', at='secondo'),
+        dict(t='row', n='3', text='Confronto con la richiesta', at='confrontati')]),
+    dict(at='poi', items=[dict(t='chip', text='DAL PRELIEVO AL TRASPORTO'), dict(t='gap', h=20),
+        dict(t='row', n='1', text='Provetta giusta', at='provetta'),
+        dict(t='row', n='2', text='Etichetta davanti al paziente', at='etichetta'),
+        dict(t='row', n='3', text='Provette in verticale', at='verticale'),
+        dict(t='row', n='4', text='Senza urti, con i tempi previsti', at='urti')]),
+    dict(at='un errore', items=[dict(t='chip', text='IN LABORATORIO NON SI RECUPERA'), dict(t='gap', h=30),
+        dict(t='title', text='Un errore|*preanalitico*|non si corregge|in laboratorio', size=96)]),
+    dict(at='dove', items=[dict(t='gap', h=100), dict(t='stamp', text='Dove perdete più campioni?', size=44), dict(t='gap', h=20),
+        dict(t='sub', text='Scrivilo nei commenti', size=52, col='white', w='x', at='scrivetelo')]),
+])
+
+sp('mer18', 'rischio', ['Fonti: Accordo Stato-Regioni 23/3/2011 · Regione Campania · proroga nazionale dei termini (FNOB)', 'Verifica i provvedimenti vigenti con la tua associazione di categoria'], [
+    dict(at='', items=[dict(t='chip', text='LABORATORI ACCREDITATI'), dict(t='gap', h=40),
+        dict(t='title', text='Il *31 dicembre*|2026 è vicino', size=116)]),
+    dict(at='accordo', items=[dict(t='chip', text='ACCORDO STATO-REGIONI 2011'), dict(t='gap', h=30),
+        dict(t='card', num='200.000', label="esami l'anno|soglia minima di efficienza", size=140),
+        dict(t='sub', text='chi non la raggiunge da solo deve aggregarsi', size=38, at='chi')]),
+    dict(at='in campania', items=[dict(t='chip', text='IN CAMPANIA'), dict(t='gap', h=30),
+        dict(t='title', text='Prestazioni a carico|del servizio regionale|*solo da aggregazioni*', size=76), dict(t='gap', h=10),
+        dict(t='sub', text='che garantiscono la soglia', size=44, at='garantiscono')]),
+    dict(at='il termine', items=[dict(t='chip', text='TERMINE NAZIONALE'), dict(t='gap', h=30),
+        dict(t='card', num='31/12/2026', label="termine prorogato|per l'adeguamento", size=112, accent='sky')]),
+    dict(at='verificate', items=[dict(t='gap', h=100), dict(t='stamp', text='Verifica la tua posizione', size=44), dict(t='gap', h=20),
+        dict(t='sub', text='con la tua associazione di categoria', size=40, at='associazione')]),
+    dict(at='il vostro', items=[dict(t='gap', h=100), dict(t='stamp', text='Il tuo laboratorio ha già un piano?', size=40), dict(t='gap', h=20),
+        dict(t='sub', text='Scrivilo nei commenti', size=52, col='white', w='x', at='scrivetelo')]),
+])
