@@ -288,6 +288,7 @@ def it_height(it):
         n = len(it['label'].split('|')); nf = it.get('size', 140)
         return int(nf * 1.2) + 18 + n * 50 + 34 + 30
     if t == 'row': return 118 + 22
+    if t == 'photo': return it.get('h', 420) + 30
     if t == 'gap': return it['h']
     return 0
 
@@ -360,7 +361,25 @@ def draw_row(pl, it, t, t0, y):
     enter(pl, L, 110, y, ROWIN, t, t0, dist=620)
 
 
-DRAW = {'chip': draw_chip, 'title': draw_title, 'sub': draw_sub, 'stamp': draw_stamp, 'card': draw_card, 'row': draw_row}
+@functools.lru_cache(None)
+def photo_img(name, h):
+    p = Image.open(WD + 'photos/' + name + '.png').convert('RGB')
+    from PIL import ImageChops
+    bb = ImageChops.difference(p, Image.new('RGB', p.size, (255, 255, 255))).point(lambda v: 255 if v > 12 else 0).getbbox()
+    if bb: p = p.crop(bb)
+    L = Image.new('RGBA', (860, h), (0, 0, 0, 0))
+    d = ImageDraw.Draw(L); d.rounded_rectangle([0, 0, 859, h - 1], radius=RC if RC < 60 else 50, fill=(255, 255, 255, 255))
+    pad = 26; sc = min((860 - 2 * pad) / p.width, (h - 2 * pad) / p.height)
+    q = p.resize((int(p.width * sc), int(p.height * sc)), Image.LANCZOS).convert('RGBA')
+    L.alpha_composite(q, ((860 - q.width) // 2, (h - q.height) // 2))
+    return L
+
+
+def draw_photo(pl, it, t, t0, y):
+    enter(pl, photo_img(it['name'], it.get('h', 420)), 110, y, 'zoom', t, t0)
+
+
+DRAW = {'photo': draw_photo, 'chip': draw_chip, 'title': draw_title, 'sub': draw_sub, 'stamp': draw_stamp, 'card': draw_card, 'row': draw_row}
 
 
 # ---------- wipes ----------
@@ -556,7 +575,7 @@ def make_audio(spec, scenes, ostart, END):
 
 
 def main():
-    from specs import SPECS
+    import importlib; SPECS = importlib.import_module(os.environ.get('SPECMOD', 'specs')).SPECS
     spec = SPECS[sys.argv[1]]; only = [float(x) for x in sys.argv[2:]]
     apply_theme(spec.get('theme', 'ecm'))
     scenes, ostart, END, words = build(spec)
