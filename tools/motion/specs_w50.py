@@ -109,13 +109,13 @@ SCRIPTS['gio18'] = "Se lo strumento si ferma, a chi telefoni? Con Reagenta hai u
 sp('gio18', 'assist', ['Reagenta · installazione, formazione e assistenza tecnica', 'Tempi di assistenza: 24–48 ore'], [
     dict(at='', items=[dict(t='chip', text='ASSISTENZA TECNICA'), dict(t='gap', h=40),
         dict(t='title', text='Se lo strumento|si ferma,|*a chi telefoni?*', size=108)]),
-    dict(at='con reagenta', items=[dict(t='chip', text='CON REAGENTA'), dict(t='gap', h=30),
+    dict(at='un referente', items=[dict(t='chip', text='CON REAGENTA'), dict(t='gap', h=30),
         dict(t='title', text='Un *referente tecnico*|fin dall\'installazione', size=84)]),
     dict(at='installazione seguita', items=[dict(t='chip', text='COSA INCLUDE'), dict(t='gap', h=20),
         dict(t='row', n='1', text='Installazione seguita dal team', at='installazione seguita'),
         dict(t='row', n='2', text='Formazione del personale', at='formazione'),
         dict(t='row', n='3', text='Assistenza in 24–48 ore', at='assistenza')]),
-    cta('scrivici', 'Scrivici in DM', 'ordini@reagenta.it', 'dm', h=100),
+    cta('scrivici', 'Scrivici in DM', 'ordini@reagenta.it', 'scrivici', h=100),
 ])
 
 # ---------- Ven 11/12 10:00 · webinar ----------
